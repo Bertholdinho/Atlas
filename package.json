@@ -1,0 +1,9 @@
+{
+  "name": "atlas",
+  "private": true,
+  "version": "5.0.0",
+  "description": "Atlas — aplicativo offline-first de treino, nutrição e evolução física",
+  "dependencies": {
+    "@capacitor/local-notifications": "^7.0.0"
+  }
+}

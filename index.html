@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-accent="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <script>/* anti-flash: tema antes do primeiro paint */try{var t=localStorage.getItem("atlas_theme"),a=localStorage.getItem("atlas_accent");if(t){var r=t==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;document.documentElement.dataset.theme=r;document.documentElement.dataset.themePreference=t}if(a)document.documentElement.dataset.accent=a}catch(e){}</script>
+  <meta name="theme-color" content="#f2f2f7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Atlas — iOS Edition</title>
+  <link rel="stylesheet" href="./css/tokens.css?v=ios9" />
+  <link rel="stylesheet" href="./css/surfaces.css?v=ios9" />
+  <link rel="stylesheet" href="./css/layout.css?v=ios6" />
+  <link rel="stylesheet" href="./css/components.css?v=ios6" />
+  <link rel="stylesheet" href="./css/settings.css?v=ios8" />
+  <link rel="stylesheet" href="./css/access.css?v=1" />
+  <link rel="stylesheet" href="./css/polish.css?v=7" />
+</head>
+<body class="auth-mode">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <header class="topbar glass-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1 class="brand-title">ATLAS</h1>
+          <span id="topbar-subtitle" class="brand-sub">Visão Geral</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btn-active-session-pill" class="session-pill hidden" title="Voltar ao treino ativo">
+          <span class="pulse-dot"></span>
+          <span id="pill-timer">00:00</span>
+        </button>
+        <button type="button" id="btn-theme-modal" class="icon-btn glass-btn" aria-label="Abrir configurações" title="Configurações">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-view" class="main-content" role="main"></main>
+
+    <!-- Rest Timer Floating Banner -->
+    <div id="rest-timer-bar" class="rest-banner glass-surface hidden" role="status">
+      <div class="rest-info">
+        <span class="rest-label">Descanso</span>
+        <strong id="rest-countdown" class="rest-time">01:30</strong>
+      </div>
+      <div class="rest-controls">
+        <button type="button" class="chip-btn" data-rest-delta="-15">-15s</button>
+        <button type="button" class="chip-btn" data-rest-delta="15">+15s</button>
+        <button type="button" id="btn-skip-rest" class="chip-btn accent">Pular</button>
+      </div>
+    </div>
+
+    <div id="nav-context" class="nav-context glass-surface hidden" role="button" tabindex="0" aria-label="Voltar ao treino em andamento">
+      <div class="nav-context-icon" aria-hidden="true">●</div>
+      <div class="nav-context-copy">
+        <strong id="nav-context-title">Treino em andamento</strong>
+        <span id="nav-context-detail">Toque para voltar ao treino</span>
+      </div>
+      <span id="nav-context-time" class="nav-context-time">00:00</span>
+    </div>
+
+    <nav class="bottom-nav glass-bar" aria-label="Navegação principal">
+      <button type="button" class="nav-item active" data-route="dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+        </svg>
+        <span>Início</span>
+      </button>
+      <button type="button" class="nav-item" data-route="workouts">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M2 10.5v3M22 10.5v3M9 6.5v11M15 6.5v11"></path>
+        </svg>
+        <span>Treinos</span>
+      </button>
+      <button type="button" class="nav-item" data-route="nutrition">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+          <line x1="6" y1="1" x2="6" y2="4"></line>
+          <line x1="10" y1="1" x2="10" y2="4"></line>
+          <line x1="14" y1="1" x2="14" y2="4"></line>
+        </svg>
+        <span>Nutrição</span>
+      </button>
+      <button type="button" class="nav-item" data-route="hydration">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+        </svg>
+        <span>Água</span>
+      </button>
+      <button type="button" class="nav-item" data-route="body">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="5" r="3"></circle>
+          <path d="M8 10h8l-1 6h-2v5h-2v-5H9l-1-6z"></path>
+        </svg>
+        <span>Corpo</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-content" class="modal-card glass-surface"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Scripts carregados em ordem (compatível com file://, HTTP e Capacitor) -->
+  <script src="./js/db/indexeddb.js"></script>
+  <script src="./js/db/seed.js"></script>
+  <script src="./js/core/theme.js"></script>
+  <script src="./js/core/onboarding.js"></script>
+  <script src="./js/core/router.js"></script>
+  <script src="./js/ui/charts.js"></script>
+  <script src="./js/modules/exercises.js"></script>
+  <script src="./js/modules/workouts.js"></script>
+  <script src="./js/modules/session.js"></script>
+  <script src="./js/modules/history.js"></script>
+  <script src="./js/modules/body.js"></script>
+  <script src="./js/modules/nutrition.js"></script>
+  <script src="./js/modules/hydration.js"></script>
+  <script src="./js/modules/analytics.js"></script>
+  <script src="./js/ui/dashboard.js"></script>
+  <script src="./js/modules/backup.js"></script>
+  <script src="./js/modules/notifications.js"></script>
+  <script src="./js/modules/settings.js"></script>
+  <script src="./js/core/app.js?v=7"></script>
+</body>
+</html>

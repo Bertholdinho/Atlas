@@ -1,0 +1,99 @@
+/* Atlas v6 — camada de polimento UI/UX (carregada por último)
+   Objetivos: alvos de toque reais no celular, contraste, foco visível,
+   animações com propósito (entrada, sheet, toast, progresso) e menos custo
+   de blur no Android. Não muda layout estrutural nem identidade visual. */
+
+:root{
+  --ease-out:cubic-bezier(.22,.8,.24,1);
+  --ease-spring:cubic-bezier(.34,1.4,.4,1);
+  --dur-fast:.16s; --dur-med:.32s; --dur-slow:.5s;
+}
+[data-theme="light"]{--text-muted:#6e6e73;--text-secondary:#55555c}
+[data-theme="dark"]{--text-muted:#a1a1a8;--text-secondary:#c7c7cc}
+/* accents claros: texto/botão usam variante forte (contraste) */
+[data-accent="amber"]{--accent-strong:#9a5b00}
+[data-accent="emerald"]{--accent-strong:#1c7a38}
+.btn-primary{background:var(--accent-strong,#0066d6)!important}
+.chip-btn.accent,.nav-item.active{color:var(--accent-strong,var(--accent))}
+
+/* tipografia numérica estável (peso, cargas, timers não "pulam") */
+.kpi-value,.rest-time,.nav-context-time,.set-prev,.set-num{font-variant-numeric:tabular-nums}
+body{font-family:-apple-system,BlinkMacSystemFont,"Roboto","Segoe UI",Arial,sans-serif}
+
+/* ---- alvos de toque >= 44-48px (academia, uma mão) ---- */
+.icon-btn{min-width:44px!important;min-height:44px!important}
+.btn{min-height:48px}
+.btn-sm{min-height:44px;padding-inline:14px}
+.btn-xs,.chip-btn{min-height:40px;padding-inline:14px}
+.set-check{width:48px!important;height:48px!important;border-radius:14px!important}
+.nav-item{min-height:52px;font-size:.69rem!important;gap:4px}
+.nav-item svg{width:22px;height:22px}
+input,select,textarea{font-size:16px!important} /* evita zoom automático no foco */
+.set-input{min-height:48px;text-align:center;font-weight:650}
+input[type="checkbox"],input[type="radio"]{width:22px;height:22px;accent-color:var(--accent)}
+
+/* foco visível (teclado / acessibilidade) */
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px;border-radius:8px}
+
+/* ---- performance: vidro só onde flutua; cards sólidos ---- */
+.card,.kpi-box{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.bottom-nav,.topbar,.modal-card,.toast,.rest-banner,.nav-context{backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+@media (hover:none){.card:hover{transform:none!important}}
+
+/* ---- animações ---- */
+@keyframes atlas-rise{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.main-content.route-enter>*{animation:atlas-rise var(--dur-med) var(--ease-out) both}
+.main-content.route-enter>*:nth-child(2){animation-delay:.04s}
+.main-content.route-enter>*:nth-child(3){animation-delay:.08s}
+.main-content.route-enter>*:nth-child(4){animation-delay:.12s}
+.main-content.route-enter>*:nth-child(5){animation-delay:.16s}
+.main-content.route-enter>*:nth-child(n+6){animation-delay:.2s}
+button{transition:transform var(--dur-fast) var(--ease-out),background-color .2s ease,color .2s ease,opacity .2s ease}
+button:active{transform:scale(.96)}
+.set-check{transition:transform var(--dur-fast) var(--ease-spring),background-color .2s ease,color .2s ease}
+.set-check.done{animation:atlas-pop .35s var(--ease-spring)}
+@keyframes atlas-pop{0%{transform:scale(.8)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
+.progress-fill{transition:width .7s var(--ease-out)}
+.bottom-nav::before{transition:left .42s var(--ease-spring),opacity .2s ease!important}
+.nav-item.active svg{transform:translateY(-1px) scale(1.08)}
+.nav-item svg{transition:transform .25s var(--ease-spring)}
+
+/* modal como bottom sheet de verdade */
+.modal-backdrop{transition:opacity .25s ease}
+.modal-card{animation:atlas-sheet .38s var(--ease-out) both;max-height:min(88dvh,760px);overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0!important}
+@keyframes atlas-sheet{from{opacity:.4;transform:translateY(56px)}to{opacity:1;transform:none}}
+body.modal-open{overflow:hidden}
+
+/* toast: embaixo, acima da nav, com ação opcional (Desfazer) */
+.toast{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
+  bottom:calc(96px + var(--safe-bottom))!important;transform:translateX(-50%);
+  width:max-content;max-width:calc(100vw - 32px);z-index:80;display:flex;align-items:center;gap:14px;
+  padding:13px 18px;border-radius:16px;font-size:.86rem;font-weight:600;text-align:left;
+  animation:atlas-toast .34s var(--ease-spring) both;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.toast.hidden{display:none!important}
+@keyframes atlas-toast{from{opacity:0;transform:translate(-50%,16px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.toast-action{background:none;border:none;color:var(--accent);font-weight:800;min-height:40px;padding:0 4px;cursor:pointer;white-space:nowrap}
+
+/* descanso e contexto do treino não se sobrepõem mais */
+.rest-banner{bottom:calc(158px + var(--safe-bottom))!important;z-index:26!important}
+.rest-time{font-size:1.35rem}
+.pulse-dot{animation:atlas-pulse 1.6s ease-in-out infinite}
+@keyframes atlas-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+
+/* meta corporal (dashboard) */
+.goal-track{height:12px;border-radius:999px;background:var(--bg-input);overflow:hidden;margin:10px 0 6px}
+.goal-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--success));transition:width .8s var(--ease-out)}
+.goal-meta{display:flex;justify-content:space-between;font-size:.74rem;color:var(--text-secondary)}
+
+/* skeleton simples p/ estados de carregamento futuros */
+.skeleton{border-radius:16px;background:linear-gradient(100deg,var(--bg-input) 40%,var(--separator) 50%,var(--bg-input) 60%);background-size:200% 100%;animation:atlas-shimmer 1.3s linear infinite;min-height:88px}
+@keyframes atlas-shimmer{to{background-position:-200% 0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* v7: kcal/proteína por alimento */
+.food-macro-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-2px 0 8px}
+.food-macro-row label{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--text-secondary);font-weight:650}
+.food-macro-row input{min-height:44px;text-align:center;padding:6px}
